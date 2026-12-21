@@ -11,7 +11,7 @@ jobs:
   update:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: app-token
         with:
           app-id: ${{ vars.WASILIBS_APP_ID }}
@@ -21,7 +21,7 @@ jobs:
         with:
           token: ${{ steps.app-token.outputs.token }}
 
-      - uses: curioswitch/go-build/.github/actions/setup-go@cec22f577bcb2b4a72fee6a7d88e3c8041cb0f8b # v0.11.0
+      - uses: curioswitch/go-build/.github/actions/setup-go@e151a96f399e0e8b3759eab1a06cd804b78fccab # v0.12.0
 
       - run: go run ./build update
         env:
